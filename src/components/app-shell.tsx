@@ -411,9 +411,9 @@ export function AppShell({
               type="button"
               onClick={openAddModal}
               aria-label="Add Entry"
-              className="-mt-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-700 text-white shadow-md shadow-teal-900/15 active:scale-95 transition-transform cursor-pointer"
+              className="-mt-5 flex h-13 w-13 items-center justify-center rounded-2xl bg-gradient-to-tr from-teal-700 via-teal-600 to-emerald-500 text-white shadow-lg shadow-teal-900/25 ring-4 ring-white active:scale-90 hover:scale-105 transition-all cursor-pointer"
             >
-              <Plus className="h-5 w-5" />
+              <Plus className="h-6 w-6 stroke-[2.5]" />
             </button>
           </div>
 

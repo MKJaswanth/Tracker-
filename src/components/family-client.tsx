@@ -21,6 +21,7 @@ import { CategoryIcon } from "./category-icon";
 import { Button, Card, Input, PasswordInput } from "./ui/primitives";
 import { ListSkeleton } from "./route-skeleton";
 import { useToast } from "./ui/toast";
+import { AnimatedCounter } from "./ui/animated-counter";
 import { downloadTransactionsCsv } from "@/lib/csv";
 import { formatINR, getMonthInfo } from "@/lib/format";
 
@@ -260,48 +261,75 @@ export function FamilyClient({
             </div>
           </div>
 
-          {/* Combined Summary Cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            <Card className="col-span-2 sm:col-span-1 p-4 bg-gradient-to-br from-slate-800 to-slate-900 text-white border-0">
-              <div className="flex items-center justify-between text-slate-300 text-xs font-medium">
-                <span>Family Net Savings</span>
-                <Wallet className="h-4 w-4" />
-              </div>
-              <p className="mt-2 text-2xl font-bold tabular-nums">
-                {loading && !data ? "—" : formatINR(data?.summary.netPaise ?? 0)}
-              </p>
-              <p className="mt-1 text-[11px] text-slate-300">
-                {data?.summary.count ?? 0} total entries in {currentMonth.label}
-              </p>
-            </Card>
+          {/* Combined Luxury Summary Cards */}
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 text-white p-5 sm:p-6 shadow-xl shadow-teal-950/20 border border-teal-800/40">
+            {/* Ambient Radial Glows */}
+            <div className="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-teal-500/15 blur-3xl pointer-events-none" />
+            <div className="absolute -left-10 -bottom-10 h-44 w-44 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none" />
 
-            <Card className="p-4">
-              <div className="flex items-center justify-between text-xs font-medium text-slate-500">
-                <span>Total Income</span>
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-                  <ArrowDownLeft className="h-3.5 w-3.5" />
-                </span>
+            <div className="relative z-1 flex items-start justify-between gap-3">
+              <div>
+                <p className="text-xs font-medium tracking-wide uppercase text-teal-300/80">
+                  Family Net Savings • {currentMonth.label}
+                </p>
+                <div className="mt-1 flex items-baseline gap-1">
+                  {loading && !data ? (
+                    <span className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                      —
+                    </span>
+                  ) : (
+                    <AnimatedCounter
+                      valuePaise={data?.summary.netPaise ?? 0}
+                      className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${
+                        (data?.summary.netPaise ?? 0) < 0 ? "text-rose-300" : "text-white"
+                      }`}
+                    />
+                  )}
+                </div>
+                <p className="mt-1 text-xs text-slate-300/80">
+                  {data?.summary.count ?? 0} total entries across all family members
+                </p>
               </div>
-              <p className="mt-2 text-lg sm:text-xl font-bold tabular-nums text-emerald-600">
-                {loading && !data
-                  ? "—"
-                  : formatINR(data?.summary.incomePaise ?? 0)}
-              </p>
-            </Card>
 
-            <Card className="p-4">
-              <div className="flex items-center justify-between text-xs font-medium text-slate-500">
-                <span>Total Expenses</span>
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-rose-50 text-rose-600">
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </span>
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 text-teal-300">
+                <Wallet className="h-5 w-5" />
               </div>
-              <p className="mt-2 text-lg sm:text-xl font-bold tabular-nums text-rose-600">
-                {loading && !data
-                  ? "—"
-                  : formatINR(data?.summary.expensePaise ?? 0)}
-              </p>
-            </Card>
+            </div>
+
+            {/* Income & Expense Split Cards */}
+            <div className="relative z-1 mt-4 pt-4 border-t border-white/10 grid grid-cols-2 gap-3">
+              <div className="flex items-center gap-3 rounded-2xl bg-white/[0.07] backdrop-blur-md border border-white/10 p-3 sm:p-3.5">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/20">
+                  <ArrowDownLeft className="h-4 w-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[11px] font-medium text-slate-300/80">Household Income</p>
+                  <div className="text-sm sm:text-base font-bold tabular-nums text-emerald-300 truncate">
+                    {loading && !data ? (
+                      "—"
+                    ) : (
+                      <AnimatedCounter valuePaise={data?.summary.incomePaise ?? 0} />
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 rounded-2xl bg-white/[0.07] backdrop-blur-md border border-white/10 p-3 sm:p-3.5">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-500/20 text-rose-300 border border-rose-400/20">
+                  <ArrowUpRight className="h-4 w-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[11px] font-medium text-slate-300/80">Household Expenses</p>
+                  <div className="text-sm sm:text-base font-bold tabular-nums text-white truncate">
+                    {loading && !data ? (
+                      "—"
+                    ) : (
+                      <AnimatedCounter valuePaise={data?.summary.expensePaise ?? 0} />
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* 6-Month Household Trend */}

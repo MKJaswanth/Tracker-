@@ -230,23 +230,23 @@ function TransactionSheetForm({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/45 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-xs animate-backdrop-in p-0 sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget && !saving) onClose();
       }}
     >
-      <div className="w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl bg-white shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto">
-        <div className="sticky top-0 z-10 bg-white px-5 pt-3 pb-3.5 border-b border-slate-100 rounded-t-3xl sm:rounded-t-2xl">
-          <div className="mx-auto h-1 w-10 rounded-full bg-slate-200 mb-3 sm:hidden" />
+      <div className="w-full sm:max-w-md rounded-t-[28px] sm:rounded-3xl bg-white shadow-2xl border border-slate-100 max-h-[92vh] overflow-y-auto animate-sheet-up transition-all">
+        <div className="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-5 pt-3 pb-3.5 border-b border-slate-100 rounded-t-[28px] sm:rounded-t-3xl">
+          <div className="mx-auto h-1.5 w-12 rounded-full bg-slate-200 mb-3 sm:hidden" />
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-semibold tracking-tight text-slate-900">
+            <h2 className="text-base font-bold tracking-tight text-slate-900">
               {editingTx ? "Edit entry" : duplicateTx ? "Repeat entry" : "New entry"}
             </h2>
             <button
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-700 active:scale-90 transition-all cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -255,7 +255,7 @@ function TransactionSheetForm({
 
         <form onSubmit={handleSubmit} className="p-5 space-y-4">
           {/* Expense / Income Segmented Toggle */}
-          <div className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1">
+          <div className="grid grid-cols-2 gap-1 rounded-2xl bg-slate-100/90 p-1">
             {(["EXPENSE", "INCOME"] as const).map((item) => {
               const active = type === item;
               return (
@@ -263,11 +263,11 @@ function TransactionSheetForm({
                   key={item}
                   type="button"
                   onClick={() => setType(item)}
-                  className={`h-9 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                  className={`h-10 rounded-xl text-xs font-bold transition-all cursor-pointer active:scale-95 ${
                     active
                       ? item === "EXPENSE"
-                        ? "bg-white text-rose-600 shadow-2xs"
-                        : "bg-white text-emerald-600 shadow-2xs"
+                        ? "bg-white text-rose-600 shadow-xs"
+                        : "bg-white text-emerald-600 shadow-xs"
                       : "text-slate-500 hover:text-slate-900"
                   }`}
                 >
@@ -279,8 +279,8 @@ function TransactionSheetForm({
 
           {/* Big Amount Input + Quick Increment Chips */}
           <div className="space-y-2">
-            <div className="relative flex items-center">
-              <span className="absolute left-4 text-2xl font-semibold text-slate-400">
+            <div className="relative flex items-center group">
+              <span className="absolute left-3.5 flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-lg font-bold text-slate-600 group-focus-within:bg-teal-50 group-focus-within:text-teal-700 transition-colors">
                 ₹
               </span>
               <input
@@ -292,7 +292,7 @@ function TransactionSheetForm({
                 placeholder="0"
                 value={amountRupees}
                 onChange={(e) => setAmountRupees(e.target.value)}
-                className="h-14 w-full rounded-xl border border-slate-200 bg-slate-50/70 pl-10 pr-4 text-2xl font-bold tabular-nums text-slate-900 placeholder:text-slate-300 focus:border-teal-600 focus:bg-white focus:outline-none focus:ring-3 focus:ring-teal-600/12"
+                className="h-16 w-full rounded-2xl border border-slate-200 bg-slate-50/60 pl-15 pr-4 text-3xl font-extrabold tabular-nums text-slate-900 placeholder:text-slate-300 focus:border-teal-600 focus:bg-white focus:outline-none focus:ring-4 focus:ring-teal-600/10 transition-all"
               />
             </div>
 
@@ -302,7 +302,7 @@ function TransactionSheetForm({
                   key={amt}
                   type="button"
                   onClick={() => addQuickAmount(amt)}
-                  className="flex-1 h-8 rounded-lg border border-slate-200 bg-white text-[11px] font-semibold tabular-nums text-slate-600 hover:bg-slate-50 hover:text-slate-900 cursor-pointer"
+                  className="flex-1 h-8.5 rounded-xl border border-slate-200 bg-white text-[11px] font-bold tabular-nums text-slate-700 hover:bg-slate-50 hover:border-slate-300 active:scale-95 transition-all cursor-pointer shadow-2xs"
                 >
                   +₹{amt.toLocaleString("en-IN")}
                 </button>
@@ -310,12 +310,12 @@ function TransactionSheetForm({
             </div>
           </div>
 
-          {/* Category Grid */}
+          {/* Category Grid with Tactile Pastel Badges */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-2">
+            <label className="block text-xs font-bold text-slate-700 mb-2">
               Category
             </label>
-            <div className="grid grid-cols-3 gap-1.5">
+            <div className="grid grid-cols-3 gap-2">
               {filteredCategories.map((cat) => {
                 const selected = selectedCategoryId === cat.id;
                 return (
@@ -323,17 +323,17 @@ function TransactionSheetForm({
                     key={cat.id}
                     type="button"
                     onClick={() => setCategoryId(cat.id)}
-                    className={`flex flex-col items-start gap-1.5 rounded-xl border p-2.5 text-left transition-all cursor-pointer ${
+                    className={`group relative flex flex-col items-start gap-1.5 rounded-2xl border p-2.5 text-left transition-all cursor-pointer active:scale-95 ${
                       selected
-                        ? "border-teal-700 bg-teal-50/70 text-teal-950 ring-1 ring-teal-700"
-                        : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                        ? "border-teal-700 bg-teal-50/80 text-teal-950 ring-2 ring-teal-600/25 shadow-xs scale-[1.02]"
+                        : "border-slate-200/90 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50/70"
                     }`}
                   >
                     <span
-                      className="flex h-6 w-6 items-center justify-center rounded-lg text-white"
+                      className="flex h-7 w-7 items-center justify-center rounded-xl text-white shadow-xs group-hover:scale-105 transition-transform"
                       style={{ backgroundColor: cat.color }}
                     >
-                      <CategoryIcon icon={cat.icon} className="h-3.5 w-3.5" />
+                      <CategoryIcon icon={cat.icon} className="h-4 w-4" />
                     </span>
                     <span className="text-[11px] font-semibold leading-tight line-clamp-1">
                       {cat.name}
@@ -346,7 +346,7 @@ function TransactionSheetForm({
 
           {/* Payment Mode */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
               Payment mode
             </label>
             <div className="grid grid-cols-4 gap-1.5">
@@ -357,9 +357,9 @@ function TransactionSheetForm({
                     key={m.value}
                     type="button"
                     onClick={() => setPaymentMode(m.value)}
-                    className={`h-9 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`h-9.5 rounded-xl border text-xs font-bold transition-all active:scale-95 cursor-pointer ${
                       active
-                        ? "border-slate-900 bg-slate-900 text-white"
+                        ? "border-slate-900 bg-slate-900 text-white shadow-xs"
                         : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
                     }`}
                   >
@@ -375,7 +375,7 @@ function TransactionSheetForm({
 
           {/* Note */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
               Note (optional)
             </label>
             <Input
@@ -397,10 +397,10 @@ function TransactionSheetForm({
             type="submit"
             size="lg"
             disabled={saving}
-            className={`w-full ${
+            className={`w-full rounded-2xl h-12 text-sm font-bold shadow-md active:scale-[0.98] transition-all ${
               type === "EXPENSE"
-                ? "bg-rose-600 hover:bg-rose-700"
-                : "bg-emerald-600 hover:bg-emerald-700"
+                ? "bg-rose-600 hover:bg-rose-700 shadow-rose-900/15"
+                : "bg-emerald-600 hover:bg-emerald-700 shadow-emerald-900/15"
             }`}
           >
             {saving ? (
