@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Family Ledger — Money Tracker
 
-## Getting Started
+A fast, mobile-first **Indian Rupee (`₹`)** family income and expense tracker built with **Next.js (App Router, TypeScript)**, **Tailwind CSS**, **Prisma ORM**, and **Neon PostgreSQL**, hosted on **Vercel**.
 
-First, run the development server:
+## Key Features
+- **Private Personal Tracking:** Each family member logs in with their own account and only sees their own income, expenses, balance, and categories.
+- **Password-Protected Family Space Vault:** A separate server-verified vault password unlocks the combined household dashboard, member breakdown, and filterable combined ledger.
+- **5-Second Mobile Entry:** `+₹100 / +₹500 / +₹1,000 / +₹2,000` quick chips, category icon grid, `UPI / Cash / Card / Bank` modes, custom calendar picker, and 1-tap **Repeat today**.
+- **6-Month Cashflow Trends & Monthly Bills:** Interactive 6-month Income vs Expense chart with month-over-month comparison + 1-tap Monthly Recurring Bills checklist.
+- **Monthly Budget & CSV Export:** Personal monthly spending cap progress bar and UTF-8 Excel-ready `.csv` exports.
+- **Offline-First PWA:** Installable on Android/iOS home screens with Service Worker caching and automatic background sync when internet reconnects.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Local Setup
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Copy `.env.example` to `.env` and configure:
+   - `DATABASE_URL` (Neon pooled connection string)
+   - `DATABASE_URL_UNPOOLED` (Neon direct connection string)
+   - `AUTH_SECRET`
+   - `FAMILY_INVITE_CODE`
+   - `DEFAULT_VAULT_PASSWORD`
+2. Push schema & seed default Indian categories:
+   ```bash
+   npx prisma db push
+   node prisma/seed.mjs
+   npm run dev
+   ```
